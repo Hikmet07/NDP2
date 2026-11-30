@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using System.Collections;
 
 namespace Proje3
 {
-    // Non-generik Yigin (Stack yerine)
     public class Yigin : IEnumerable
     {
         private object[] dizi = new object[4];
@@ -24,7 +23,7 @@ namespace Proje3
 
         public object Cek()
         {
-            if (elemanSayisi == 0) throw new InvalidOperationException("Yigin bos.");
+            if (elemanSayisi == 0) throw new InvalidOperationException("Yığın boş.");
             object e = dizi[--elemanSayisi];
             dizi[elemanSayisi] = null;
             return e;
@@ -32,7 +31,7 @@ namespace Proje3
 
         public object Bak()
         {
-            if (elemanSayisi == 0) throw new InvalidOperationException("Yigin bos.");
+            if (elemanSayisi == 0) throw new InvalidOperationException("Yığın boş.");
             return dizi[elemanSayisi - 1];
         }
 
@@ -41,7 +40,6 @@ namespace Proje3
             dizi = new object[4]; elemanSayisi = 0;
         }
 
-        // Tepeden tabana (Stack.ToArray ile ayni sira)
         public object[] Diziye()
         {
             object[] r = new object[elemanSayisi];
@@ -83,7 +81,7 @@ namespace Proje3
             Console.WriteLine();
             Console.WriteLine("Diziye: " + string.Join(",", y.Diziye()));
             y.Temizle();
-            Console.WriteLine("Temizle sonrasi ElemanSayisi: " + y.ElemanSayisi);
+            Console.WriteLine("Temizle sonrası ElemanSayisi: " + y.ElemanSayisi);
         }
     }
 }

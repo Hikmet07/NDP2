@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using System.Collections;
 
 namespace Proje5
 {
-    // Non-generik SiraliListe (SortedList yerine): anahtarlar siralidir, ikili arama kullanilir
     public class SiraliListe : IEnumerable
     {
         private object[] anahtarlar = new object[4];
@@ -32,14 +31,12 @@ namespace Proje5
             }
         }
 
-        // Anahtarin hash kodu (HashUret)
         public int HashUret(object anahtar)
         {
             if (anahtar == null) throw new ArgumentNullException("anahtar");
             return anahtar.GetHashCode() & 0x7FFFFFFF;
         }
 
-        // Bulunursa index, bulunamazsa eklenmesi gereken yerin tumleyeni (~index)
         private int IkiliAra(object anahtar)
         {
             if (anahtar == null) throw new ArgumentNullException("anahtar");
@@ -57,7 +54,7 @@ namespace Proje5
         public void Ekle(object anahtar, object deger)
         {
             int i = IkiliAra(anahtar);
-            if (i >= 0) throw new ArgumentException("Anahtar zaten mevcut.");
+            if (i >= 0) throw new ArgumentException("Bu anahtar zaten var.");
             i = ~i;
             if (elemanSayisi == anahtarlar.Length)
             {
@@ -70,7 +67,6 @@ namespace Proje5
             elemanSayisi++;
         }
 
-        // Sil(object anahtar) -> Remove yerine
         public bool Sil(object anahtar)
         {
             int i = IkiliAra(anahtar);
@@ -79,7 +75,6 @@ namespace Proje5
             return true;
         }
 
-        // Sil(int index) -> RemoveAt yerine
         public void Sil(int index)
         {
             if (index < 0 || index >= elemanSayisi) throw new ArgumentOutOfRangeException("index");
@@ -138,7 +133,7 @@ namespace Proje5
             foreach (DictionaryEntry e in s) Console.Write(e.Key + "=" + e.Value + " ");
             Console.WriteLine();
             s.Temizle();
-            Console.WriteLine("Temizle sonrasi ElemanSayisi: " + s.ElemanSayisi);
+            Console.WriteLine("Temizle sonrası ElemanSayisi: " + s.ElemanSayisi);
         }
     }
 }

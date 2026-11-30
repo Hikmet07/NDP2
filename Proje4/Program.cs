@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using System.Collections;
 
 namespace Proje4
 {
-    // Non-generik HashTablo (Hashtable yerine) - zincirleme (separate chaining)
     public class HashTablo : IEnumerable
     {
         private class Dugum
@@ -62,7 +61,7 @@ namespace Proje4
         {
             int i = HashUret(anahtar);
             for (Dugum d = kovalar[i]; d != null; d = d.Sonraki)
-                if (d.Anahtar.Equals(anahtar)) throw new ArgumentException("Anahtar zaten mevcut.");
+                if (d.Anahtar.Equals(anahtar)) throw new ArgumentException("Bu anahtar zaten var.");
             if (elemanSayisi >= kovalar.Length * 3 / 4) { Buyut(); i = HashUret(anahtar); }
             kovalar[i] = new Dugum { Anahtar = anahtar, Deger = deger, Sonraki = kovalar[i] };
             elemanSayisi++;
@@ -159,7 +158,7 @@ namespace Proje4
             foreach (DictionaryEntry e in h) Console.Write(e.Key + "=" + e.Value + " ");
             Console.WriteLine();
             h.Temizle();
-            Console.WriteLine("Temizle sonrasi ElemanSayisi: " + h.ElemanSayisi);
+            Console.WriteLine("Temizle sonrası ElemanSayisi: " + h.ElemanSayisi);
         }
     }
 }

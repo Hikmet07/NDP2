@@ -1,10 +1,9 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 
 namespace Proje6
 {
-    // Generik Liste<T> (List<T> yerine)
     public class Liste<T> : IEnumerable<T>
     {
         private T[] dizi;
@@ -30,14 +29,12 @@ namespace Proje6
             }
         }
 
-        // Ekle(T) -> Add yerine
         public void Ekle(T eleman)
         {
             KapasiteKontrol();
             dizi[elemanSayisi++] = eleman;
         }
 
-        // Ekle(int, T) -> Insert yerine
         public void Ekle(int index, T eleman)
         {
             if (index < 0 || index > elemanSayisi) throw new ArgumentOutOfRangeException("index");
@@ -47,7 +44,6 @@ namespace Proje6
             elemanSayisi++;
         }
 
-        // Sil(int) -> RemoveAt yerine
         public void Sil(int index)
         {
             if (index < 0 || index >= elemanSayisi) throw new ArgumentOutOfRangeException("index");
@@ -55,7 +51,6 @@ namespace Proje6
             dizi[--elemanSayisi] = default(T);
         }
 
-        // Sil(T) -> Remove yerine
         public bool Sil(T eleman)
         {
             int index = Bul(eleman);
@@ -80,7 +75,6 @@ namespace Proje6
             elemanSayisi = 0;
         }
 
-        // Ekleme siralamasi (Insertion Sort)
         public void Sirala()
         {
             Comparer<T> k = Comparer<T>.Default;
@@ -93,7 +87,7 @@ namespace Proje6
             }
         }
 
-        public void TerCevir()
+        public void TersCevir()
         {
             for (int i = 0, j = elemanSayisi - 1; i < j; i++, j--)
             {
@@ -152,10 +146,10 @@ namespace Proje6
             Yazdir("Ekle", l);
             l.Ekle(1, 7); Yazdir("Ekle(1,7)", l);
             l.Sil(0); Yazdir("Sil(index 0)", l);
-            l.Sil(9); Yazdir("Sil(9)", l);   // T=int oldugundan Sil(T) secilir
+            l.Sil(9); Yazdir("Sil(9)", l);
             Console.WriteLine("VarMi(7): " + l.VarMi(7) + ", Bul(1): " + l.Bul(1));
             l.Sirala(); Yazdir("Sirala", l);
-            l.TerCevir(); Yazdir("TerCevir", l);
+            l.TersCevir(); Yazdir("TersCevir", l);
             l[0] = 100; Console.WriteLine("l[0] = " + l[0]);
             l.Temizle(); Yazdir("Temizle", l);
 

@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using System.Collections;
 
 namespace Proje1
 {
-    // Non-generik DiziListe (ArrayList yerine)
     public class DiziListe : IEnumerable
     {
         private object[] dizi;
@@ -44,7 +43,6 @@ namespace Proje1
             elemanSayisi++;
         }
 
-        // Sil(int index) -> RemoveAt yerine
         public void Sil(int index)
         {
             if (index < 0 || index >= elemanSayisi) throw new ArgumentOutOfRangeException("index");
@@ -52,7 +50,6 @@ namespace Proje1
             dizi[--elemanSayisi] = null;
         }
 
-        // Sil(object eleman) -> Remove yerine
         public bool Sil(object eleman)
         {
             int index = Bul(eleman);
@@ -76,7 +73,6 @@ namespace Proje1
             elemanSayisi = 0;
         }
 
-        // Kabarcik (Bubble) siralama; elemanlar IComparable olmalidir
         public void Sirala()
         {
             for (int i = 0; i < elemanSayisi - 1; i++)
@@ -87,7 +83,7 @@ namespace Proje1
                     }
         }
 
-        public void TerCevir()
+        public void TersCevir()
         {
             for (int i = 0, j = elemanSayisi - 1; i < j; i++, j--)
             {
@@ -95,7 +91,6 @@ namespace Proje1
             }
         }
 
-        // Endeksleyici
         public object this[int index]
         {
             get
@@ -110,7 +105,6 @@ namespace Proje1
             }
         }
 
-        // Numerator
         public IEnumerator GetEnumerator() { return new DiziListeNumerator(this); }
 
         private class DiziListeNumerator : IEnumerator
@@ -150,7 +144,7 @@ namespace Proje1
             l.Sil((object)9); Yazdir("Sil(9)", l);
             Console.WriteLine("VarMi(7): " + l.VarMi(7) + ", Bul(1): " + l.Bul(1));
             l.SonaEkle(3); l.Sirala(); Yazdir("Sirala", l);
-            l.TerCevir(); Yazdir("TerCevir", l);
+            l.TersCevir(); Yazdir("TersCevir", l);
             l[0] = 100; Console.WriteLine("l[0] = " + l[0]);
             l.Temizle(); Yazdir("Temizle", l);
         }

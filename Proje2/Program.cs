@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using System.Collections;
 
 namespace Proje2
 {
-    // Non-generik Kuyruk (Queue yerine) - dairesel dizi
     public class Kuyruk : IEnumerable
     {
         private object[] dizi = new object[4];
@@ -25,7 +24,7 @@ namespace Proje2
 
         public object KuyruktanCik()
         {
-            if (elemanSayisi == 0) throw new InvalidOperationException("Kuyruk bos.");
+            if (elemanSayisi == 0) throw new InvalidOperationException("Kuyruk boş.");
             object e = dizi[bas];
             dizi[bas] = null;
             bas = (bas + 1) % dizi.Length;
@@ -35,7 +34,7 @@ namespace Proje2
 
         public object Bak()
         {
-            if (elemanSayisi == 0) throw new InvalidOperationException("Kuyruk bos.");
+            if (elemanSayisi == 0) throw new InvalidOperationException("Kuyruk boş.");
             return dizi[bas];
         }
 
@@ -86,7 +85,7 @@ namespace Proje2
             Console.WriteLine();
             Console.WriteLine("Diziye: " + string.Join(",", k.Diziye()));
             k.Temizle();
-            Console.WriteLine("Temizle sonrasi ElemanSayisi: " + k.ElemanSayisi);
+            Console.WriteLine("Temizle sonrası ElemanSayisi: " + k.ElemanSayisi);
         }
     }
 }
