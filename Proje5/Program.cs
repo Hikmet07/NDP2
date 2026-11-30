@@ -129,7 +129,7 @@ namespace Proje5
             Console.WriteLine("Degerler: " + string.Join(",", s.Degerler));
             Console.WriteLine("HashUret(20): " + s.HashUret(20));
             Console.WriteLine("s[10] = " + s[10]);
-            s.Sil(10); s.Sil(0);
+            s.Sil((object)10); s.Sil(0);
             foreach (DictionaryEntry e in s) Console.Write(e.Key + "=" + e.Value + " ");
             Console.WriteLine();
             s.Temizle();

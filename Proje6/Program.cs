@@ -146,7 +146,7 @@ namespace Proje6
             Yazdir("Ekle", l);
             l.Ekle(1, 7); Yazdir("Ekle(1,7)", l);
             l.Sil(0); Yazdir("Sil(index 0)", l);
-            l.Sil(9); Yazdir("Sil(9)", l);
+            l.Sil(1); Yazdir("Sil(index 1)", l);
             Console.WriteLine("VarMi(7): " + l.VarMi(7) + ", Bul(1): " + l.Bul(1));
             l.Sirala(); Yazdir("Sirala", l);
             l.TersCevir(); Yazdir("TersCevir", l);
@@ -156,6 +156,7 @@ namespace Proje6
             Liste<string> s = new Liste<string>();
             s.Ekle("c"); s.Ekle("a"); s.Ekle("b"); s.Sirala();
             Yazdir("Liste<string> Sirala", s);
+            s.Sil("b"); Yazdir("Liste<string> Sil(\"b\")", s);
         }
     }
 }
